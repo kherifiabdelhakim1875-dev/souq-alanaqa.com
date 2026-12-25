@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useCallback } from 'react';
+import { getPublicAppOrigin } from '../utils/appLinks';
 import {
   Globe,
   Link2,
@@ -94,8 +95,6 @@ interface PlatformLinkAndAcquisitionCardProps {
   compactHeader?: boolean;
 }
 
-const DEFAULT_FALLBACK_SITE_URL = 'https://ais-pre-tlmm3kqogbxwjqxsxanobg-333389709635.europe-west2.run.app';
-
 export const PlatformLinkAndAcquisitionCard: React.FC<PlatformLinkAndAcquisitionCardProps> = ({
   onOpenAutoRegisterMerchant,
   onOpenVendorPhotoSpace,
@@ -103,17 +102,7 @@ export const PlatformLinkAndAcquisitionCard: React.FC<PlatformLinkAndAcquisition
   onOpenBuyerCatalogWholesale,
   compactHeader = false,
 }) => {
-  const rawOrigin =
-    typeof window !== 'undefined' &&
-    window.location.origin &&
-    window.location.origin !== 'null' &&
-    !window.location.origin.startsWith('file:')
-      ? window.location.origin
-      : DEFAULT_FALLBACK_SITE_URL;
-  const browserOrigin =
-    rawOrigin.includes('ais-dev-') || rawOrigin.includes('localhost') || rawOrigin.startsWith('http://127.')
-      ? DEFAULT_FALLBACK_SITE_URL
-      : rawOrigin;
+  const browserOrigin = getPublicAppOrigin();
 
   const [snapshot, setSnapshot] = useState<PlatformLinkAcquisitionSnapshot>({
     mainUrl: browserOrigin,

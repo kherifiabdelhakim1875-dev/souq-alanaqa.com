@@ -95,6 +95,7 @@ import {
   INITIAL_SCAN_REPORT,
   INITIAL_SMART_NOTIFICATIONS,
   ALGERIAN_MERCHANT_PROFILES,
+  ALGERIAN_WILAYAS,
   VENDOR_REPUTATIONS
 } from './data/mockData';
 import { Product, Order, DisputeCase, ClothingCategory, SaleType, PeriodicScanReport, MerchantProfile, SmartOrderNotification } from './types';
@@ -1182,9 +1183,17 @@ export default function App() {
     }
 
     if (typeof window !== 'undefined') {
-      const urlWilaya = (new URLSearchParams(window.location.search).get('wilaya') || '').trim();
-      if (urlWilaya) {
-        handleSelectWilaya(urlWilaya);
+      const rawWilaya = (new URLSearchParams(window.location.search).get('wilaya') || '').trim();
+      if (rawWilaya) {
+        const lower = rawWilaya.toLowerCase();
+        const codeMatch = rawWilaya.match(/^\d{1,2}/)?.[0]?.padStart(2, '0');
+        const matchedWilaya =
+          ALGERIAN_WILAYAS.find((w) => w === rawWilaya) ||
+          (codeMatch ? ALGERIAN_WILAYAS.find((w) => w.startsWith(`${codeMatch} -`)) : undefined) ||
+          ALGERIAN_WILAYAS.find((w) => w.toLowerCase().includes(lower));
+        if (matchedWilaya) {
+          handleSelectWilaya(matchedWilaya);
+        }
       }
     }
 

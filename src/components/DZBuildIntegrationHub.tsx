@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { getPublicAppOrigin } from '../utils/appLinks';
 import { 
   Building2, 
   Sparkles, 
@@ -165,7 +166,7 @@ export const DZBuildIntegrationHub: React.FC<DZBuildIntegrationHubProps> = ({
     }, 1500);
   };
 
-  const webhookUrl = 'https://api.souq-el-anaqa.dz/v1/webhooks/dzbuild-sync';
+  const webhookUrl = `${getPublicAppOrigin()}/api/v1/webhooks/dzbuild-sync`;
 
   const handleCopyWebhook = () => {
     if (navigator.clipboard) {

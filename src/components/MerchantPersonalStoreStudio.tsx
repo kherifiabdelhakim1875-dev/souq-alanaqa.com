@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { buildStoreEntryUrl } from '../utils/appLinks';
 import { 
   Store, 
   Sparkles, 
@@ -187,9 +188,7 @@ export const MerchantPersonalStoreStudio: React.FC<MerchantPersonalStoreStudioPr
     setTimeout(() => setIsItemLinkedSuccess(false), 4000);
   };
 
-  const shareableUrl = typeof window !== 'undefined' 
-    ? `${window.location.origin}?vendor=${vendorId}` 
-    : `https://souq-el-anaqa.dz/store/${vendorId}`;
+  const shareableUrl = buildStoreEntryUrl(vendorId);
 
   const handleCopyLink = () => {
     if (navigator.clipboard) {

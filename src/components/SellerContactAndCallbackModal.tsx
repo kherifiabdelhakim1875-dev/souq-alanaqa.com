@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import { buildStoreEntryUrl } from '../utils/appLinks';
 import {
   X,
   Phone,
@@ -118,8 +119,7 @@ export const SellerContactAndCallbackModal: React.FC<SellerContactAndCallbackMod
   };
 
   const handleCopyStoreLink = () => {
-    const liveOrigin = typeof window !== 'undefined' && window.location.origin ? window.location.origin : 'https://souqanaqa.dz';
-    const storeLink = `${liveOrigin}/?vendor=${product.vendorId}`;
+    const storeLink = buildStoreEntryUrl(product.vendorId);
     if (navigator.clipboard) {
       navigator.clipboard.writeText(storeLink);
     }
